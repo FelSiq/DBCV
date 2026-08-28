@@ -270,6 +270,11 @@ def dbcv(
     y = scipy.stats.rankdata(y, method="dense") - 1
     cluster_ids, cluster_sizes = np.unique(y, return_counts=True)
 
+    if cluster_ids.size < 2:
+        # NOTE: DBCV is 0.0 when there's a single cluster, since there's no
+        # inter-cluster density separation (DSPC) to compare against.
+        return 0.0
+
     if check_duplicates:
         _check_duplicated_samples(X)
 
